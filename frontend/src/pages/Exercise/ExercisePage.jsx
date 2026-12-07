@@ -328,7 +328,7 @@ function ExercisePage() {
         console.log("운동 세션 준비 완료:", sessionId);
 
         socket = new WebSocket(
-          `ws://127.0.0.1:8000/ws/exercise/${sessionId}?exercise_code=${exerciseConfig.exerciseCode}`,
+          `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}/ws/exercise/${sessionId}?exercise_code=${exerciseConfig.exerciseCode}`,
         );
 
         socketRef.current = socket;
